@@ -1,0 +1,838 @@
+<!doctype html>
+<!-- LP "50 Projetos de Jardim de Inverno" (slug jardim-de-inverno). PT-BR, mobile primeiro, tráfego Meta no celular.
+     Montada em 02/12/2026 com a mecânica da LP v2 do Pergolados (funis/pergolados-madeira) e identidade própria:
+     verde-musgo, terracota e areia do entregável, fundo de porcelanato claro e arco de janela no topo.
+     Ordem: a MESMA da LP v2 do Pergolados no ar (pedido do Heitor em 02/12): faixa > topo > prévia (2 carrosséis) > dores >
+     antes e depois (desenho x foto da planta baixa) > benefícios > o que você recebe > bônus > planos > garantia > FAQ > preço final.
+     Imagens: só páginas REAIS do entregável (Downloads\Jardim de Inverno\Entregável). Regerar: node _geracao/imagens.cjs -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     O QUE TROCAR (tudo aqui em cima)
+       1. PREÇOS      -> window.PRECO (básico) e window.PRECO_COMPLETO
+       2. CHECKOUTS   -> window.CHECKOUT_URL (básico) e window.CHECKOUT_COMPLETO
+                         (enquanto não for https://..., o botão mostra um aviso em vez de ir)
+       3. PIXEL META  -> window.PIXEL_META_ID
+       4. UTMIFY      -> window.UTMIFY_ID (enquanto tiver TROCAR, o pixel da UTMify não carrega)
+       5. CASHFLOW    -> window.CASHFLOW_SRC (URL do p.js com w= e o=; enquanto tiver TROCAR, não carrega)
+       6. SAÍDA       -> window.LINK_SAIDA (back redirect; vazio = desligado)
+       7. FAIXA       -> o texto de urgência do topo (procure "faixa-topo")
+     ============================================================ -->
+<script>
+  window.PRECO = '17,90';
+  window.PRECO_COMPLETO = '27,90';
+  window.CHECKOUT_URL = 'TROCAR-CHECKOUT-BASICO';
+  window.CHECKOUT_COMPLETO = 'TROCAR-CHECKOUT-COMPLETO';
+  window.PIXEL_META_ID = 'TROCAR-PIXEL-META-ID';
+  window.UTMIFY_ID = 'TROCAR-UTMIFY-ID';
+  window.CASHFLOW_SRC = 'TROCAR-CASHFLOW';
+  window.LINK_SAIDA = '';
+</script>
+
+<!-- Rastreio CashFlow: só liga com a URL real -->
+<script>
+  if (window.CASHFLOW_SRC.indexOf('TROCAR') === -1) {
+    var cf = document.createElement('script'); cf.async = true; cf.src = window.CASHFLOW_SRC;
+    var off = (window.CASHFLOW_SRC.match(/[?&]o=([^&]+)/) || [])[1]; if (off) cf.setAttribute('data-offer', off);
+    ['data-nowprocket', 'data-no-minify', 'data-no-optimize'].forEach(function (a) { cf.setAttribute(a, a === 'data-nowprocket' ? '' : '1'); });
+    cf.setAttribute('data-cfasync', 'false'); document.head.appendChild(cf);
+  }
+</script>
+<!-- Pixel da Meta -->
+<script>
+  if (window.PIXEL_META_ID.indexOf('TROCAR') === -1) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PIXEL_META_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+<!-- UTMify: o pixel só liga com ID real; o repasse de UTMs liga sempre -->
+<script>
+  if (window.UTMIFY_ID.indexOf('TROCAR') === -1) {
+    window.pixelId = window.UTMIFY_ID;
+    var a = document.createElement('script'); a.async = true; a.defer = true;
+    a.src = 'https://cdn.utmify.com.br/scripts/pixel/pixel.js'; document.head.appendChild(a);
+  }
+  var u = document.createElement('script'); u.async = true; u.defer = true;
+  u.src = 'https://cdn.utmify.com.br/scripts/utms/latest.js';
+  u.setAttribute('data-utmify-prevent-xcod-sck', ''); u.setAttribute('data-utmify-prevent-subids', '');
+  document.head.appendChild(u);
+</script>
+
+<title>50 Projetos de Jardim de Inverno Prontos pra Montar</title>
+<meta name="description" content="50 projetos de jardim de inverno, cada um em 2 páginas: a medida, a planta baixa, o nome de cada planta, o que vai no teto, pra onde vai a água, a lista de compra e quanto custa.">
+<meta name="theme-color" content="#2F4A3A">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="50 Projetos de Jardim de Inverno Prontos pra Montar">
+<meta property="og:description" content="Medida, plantas, teto, água e quanto custa, em 2 páginas por projeto.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%232F4A3A%22/%3E%3Cpath d=%22M32 50V26M32 34c-8 0-12-6-12-12 8 0 12 6 12 12zM32 30c8 0 12-6 12-12-8 0-12 6-12 12z%22 stroke=%22%23F5EFE6%22 stroke-width=%224%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/barlowc-800-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="img/paginas/P12-1.webp">
+
+<!-- back redirect + botões de compra -->
+<script>
+  window.__indoParaCheckout = false;
+  (function () {
+    if (!window.LINK_SAIDA) return;
+    var url = window.LINK_SAIDA.trim() + (window.LINK_SAIDA.indexOf('?') > 0 ? '&' : '?') + document.location.search.replace('?', '');
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    window.addEventListener('popstate', function () {
+      if (window.__indoParaCheckout) return;
+      setTimeout(function () { location.href = url; }, 1);
+    });
+  })();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-preco]').forEach(function (el) { el.textContent = window.PRECO; });
+    document.querySelectorAll('[data-preco-completo]').forEach(function (el) { el.textContent = window.PRECO_COMPLETO; });
+
+    // faixa do topo: data de hoje
+    var d = new Date(), dd = function (n) { return String(n).padStart(2, '0'); };
+    document.querySelectorAll('[data-hoje]').forEach(function (el) { el.textContent = dd(d.getDate()) + '/' + dd(d.getMonth() + 1) + '/' + d.getFullYear(); });
+
+    // botões de compra: link do plano + UTMs da URL
+    var q = new URLSearchParams(location.search);
+    var comUtm = function (link) { if (/^https?:/.test(link)) { var u = new URL(link); q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); }); link = u.toString(); } return link; };
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      var link = a.getAttribute('data-plano') === 'completo' ? window.CHECKOUT_COMPLETO : window.CHECKOUT_URL;
+      a.setAttribute('href', /^https?:/.test(link) ? comUtm(link) : '#planos');
+      a.addEventListener('click', function (e) {
+        if (!/^https?:/.test(link)) { e.preventDefault(); alert('Link de checkout ainda não configurado (topo do index.html).'); return; }
+        window.__indoParaCheckout = true;
+        if (window.fbq) fbq('track', 'InitiateCheckout');
+      });
+    });
+    // ESTE SELETOR ANDA JUNTO COM O GATEWAY (Wiapy). Trocou de gateway, troca aqui.
+    document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) {
+      a.addEventListener('click', function () { window.__indoParaCheckout = true; });
+    });
+    // âncoras internas por scroll programático (não mexem no histórico)
+    document.querySelectorAll('.ir-ancora').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var alvo = document.getElementById((b.getAttribute('href') || '#planos').slice(1));
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+</script>
+
+<style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlowc-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlowc-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlowc-800-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlowc-800-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ============================================================
+   IDENTIDADE: a paleta do entregável (verde-musgo, terracota, areia) numa sala clara de porcelanato.
+   Títulos em Barlow Condensed caixa-alta (a mesma cara das páginas), texto em Inter.
+   ============================================================ */
+:root{
+  --musgo:#2F4A3A; --musgo-esc:#22372B; --musgo-cl:#E4ECE4; --folha:#5E8A5A;
+  --terra:#C8693F; --terra-esc:#A9532D; --terra-cl:#F7E4D8;
+  --areia:#F5EFE6; --areia-2:#ECE3D4; --porcelana:#FBF9F5; --linha:#E3D9C8;
+  --tinta:#26302A; --cinza:#5F675F;
+  --raio:22px; --sombra:0 10px 28px rgba(34,55,43,.09); --sombra-forte:0 18px 44px rgba(34,55,43,.22);
+  --titulo:'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --fonte:'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--fonte);font-size:16.5px;line-height:1.6;color:var(--tinta);background:var(--areia);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.estreito{max-width:720px}
+section{padding:58px 0}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;line-height:1.02;letter-spacing:.2px;color:var(--musgo);text-transform:uppercase}
+h2{font-size:clamp(32px,9vw,50px);margin-bottom:12px}
+h1 em,h2 em{font-style:normal;color:var(--terra)}
+h3{font-size:23px;font-weight:700}
+.centro{text-align:center}
+.ico{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.lead{font-size:16.5px;color:var(--cinza);max-width:600px;margin:0 auto}
+
+/* fundos: porcelanato claro (placas grandes com rejunte fino) e areia */
+.porcelanato{background-color:var(--porcelana);
+  background-image:linear-gradient(rgba(47,74,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,74,58,.07) 1px,transparent 1px);
+  background-size:112px 112px;background-position:center top}
+.areia{background:var(--areia)}
+.areia-2{background:var(--areia-2)}
+
+/* tags */
+.tag{display:inline-block;font-weight:700;font-size:12.5px;letter-spacing:1.1px;text-transform:uppercase;
+  background:var(--musgo);color:#fff;padding:7px 16px;border-radius:999px;margin-bottom:14px}
+.tag.terra{background:var(--terra)}
+.tag.clara{background:var(--terra-cl);color:var(--terra-esc)}
+.sobretitulo{display:block;font-weight:700;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+
+/* botão */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fonte);font-weight:800;font-size:18px;
+  text-decoration:none;color:#fff;background:var(--terra);padding:18px 26px;border-radius:999px;width:100%;max-width:460px;margin:0 auto;
+  box-shadow:0 10px 24px rgba(200,105,63,.35);transition:transform .12s, background .12s;border:0;cursor:pointer;text-align:center;line-height:1.2}
+.btn:hover{background:var(--terra-esc);transform:translateY(-1px)}
+.btn:active{transform:translateY(2px)}
+.btn.musgo{background:var(--musgo);box-shadow:0 10px 24px rgba(47,74,58,.28)}
+.btn.musgo:hover{background:var(--musgo-esc)}
+.btn.contorno{background:transparent;border:2px solid rgba(255,255,255,.8);box-shadow:none}
+.btn .ico{width:20px;height:20px}
+.pulsa{animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.pulsa{animation:none}}
+
+/* lista com check */
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.45;text-align:left}
+.checks li::before{content:"";flex:none;width:21px;height:21px;margin-top:1px;border-radius:50%;
+  background:var(--musgo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.checks li.nao::before{background:#D6D1C7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/11px no-repeat}
+.checks li.nao{color:var(--cinza)}
+.checks li.bn::before{background:var(--terra) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='10' rx='1'/%3E%3Cpath d='M3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* ============ FAIXA DO TOPO ============ */
+.faixa-topo{background:var(--musgo-esc);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.8px;text-transform:uppercase;text-align:center;padding:10px 12px;line-height:1.3}
+.faixa-topo b{color:#F2B08F;font-weight:700}
+
+/* ============ TOPO ============ */
+.hero{padding:24px 0 44px}
+.hero h1{font-size:clamp(40px,11.6vw,70px);margin:0 0 14px}
+.hero h1 .n50{display:inline-block;color:var(--terra)}
+.hero .sub{font-size:16px;color:#46504A;max-width:560px;margin:0 auto}
+.hero .sub b{color:var(--musgo)}
+.palco{position:relative;max-width:560px;margin:20px auto 28px;padding:24px 0 0}
+.arco{position:absolute;left:9%;right:9%;top:0;bottom:12%;border-radius:999px 999px 26px 26px;
+  background:linear-gradient(180deg,#3B5B47,var(--musgo-esc));box-shadow:inset 0 0 0 10px rgba(255,255,255,.06)}
+.arco::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.08)}
+.folhas{position:relative;aspect-ratio:1536/1170}
+.folha{position:absolute;width:84%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:var(--sombra-forte);border:5px solid #fff;cursor:zoom-in}
+.folha.f2{right:0;top:0;transform:rotate(3deg)}
+.folha.f1{left:0;bottom:0;transform:rotate(-2.5deg)}
+.selo{position:absolute;z-index:3;right:-2px;bottom:-16px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:var(--terra);color:#fff;font-family:var(--titulo);font-weight:800;font-size:15px;line-height:1;text-transform:uppercase;
+  box-shadow:0 8px 18px rgba(0,0,0,.22);outline:4px solid var(--terra);border:2px dashed rgba(255,255,255,.6)}
+.selo b{display:block;font-size:38px;line-height:.9}
+.toque-zoom{display:flex;justify-content:center;align-items:center;gap:7px;font-size:13px;color:var(--cinza);margin-top:-14px;margin-bottom:18px}
+.toque-zoom svg{width:16px;height:16px}
+.hero .checks{max-width:430px;margin:22px auto 0}
+.hero .checks li{font-weight:500}
+.na-hora{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--cinza)}
+
+/* ============ PRÉVIA: 2 CARROSSÉIS ============ */
+.previa{padding-bottom:50px}
+.rot-car{display:flex;align-items:center;gap:10px;justify-content:center;margin:28px 0 10px;font-weight:700;font-size:15px;color:var(--musgo)}
+.rot-car span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--terra);color:#fff;font-size:14px}
+.marq{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;padding:8px 0 16px}
+.marq.arrastando{cursor:grabbing}
+.marq .trilho{display:flex;gap:14px;width:max-content;will-change:transform}
+.marq .card-pg{flex:none;width:min(78vw,400px);background:#fff;border-radius:12px;padding:6px;box-shadow:var(--sombra)}
+.marq .card-pg img{border-radius:7px;pointer-events:none;-webkit-user-drag:none}
+
+/* ============ DORES ============ */
+.dores{display:grid;gap:14px;margin-top:26px}
+.dor{position:relative;background:#fff;border-radius:var(--raio);padding:22px 20px 20px;box-shadow:var(--sombra);border-top:6px solid var(--terra);display:flex;gap:16px;align-items:center}
+.dor .ic{flex:none;width:58px;height:58px;border-radius:16px;background:var(--terra-cl);display:grid;place-items:center;color:var(--terra)}
+.dor .ic svg{width:30px;height:30px}
+.dor h3{font-size:26px;line-height:1}
+.dor p{font-size:15px;color:var(--cinza);margin-top:4px}
+.dor .n{position:absolute;right:16px;top:12px;font-weight:800;font-size:13px;color:#C9BFAE}
+
+/* ============ ANTES E DEPOIS (desenho x foto da planta baixa) ============ */
+.ads{display:grid;gap:26px;margin-top:28px}
+.ad-box h3{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:22px}
+.ad-box h3 i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--musgo);color:#fff;font-size:16px}
+.ad{--p:50%;position:relative;aspect-ratio:5/6;border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra-forte);background:#FBF8F2;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;outline:none}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ad .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ad .linha{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.35)}
+.ad .bola{position:absolute;top:50%;left:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#fff;color:var(--musgo);
+  display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.ad .bola svg{width:28px;height:28px}
+.ad .rot{position:absolute;top:12px;font-weight:700;font-size:12px;letter-spacing:.8px;text-transform:uppercase;padding:5px 11px;border-radius:999px;pointer-events:none}
+.ad .rot.r-antes{left:12px;background:var(--musgo);color:#fff}
+.ad .rot.r-depois{right:12px;background:var(--terra);color:#fff}
+.ad:focus-visible{box-shadow:0 0 0 4px var(--terra)}
+.dica{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13.5px;color:var(--cinza);margin-top:14px}
+.ilustr{font-size:12px;color:#8A918A;text-align:center;margin-top:12px}
+
+/* ============ BENEFÍCIOS ============ */
+.benef{display:grid;gap:12px;margin-top:24px}
+.bf{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:var(--sombra);border-left:5px solid var(--terra)}
+.bf .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--terra-cl);color:var(--terra-esc);display:grid;place-items:center}
+.bf .ic svg{width:24px;height:24px}
+.bf b{display:block;font-size:16px;color:var(--musgo);line-height:1.3}
+.bf span{display:block;font-size:14.5px;color:var(--cinza);margin-top:2px;line-height:1.45}
+.faixa-cta{background:linear-gradient(160deg,var(--musgo),var(--musgo-esc));color:#fff;text-align:center;padding:50px 0}
+.faixa-cta h2{color:#fff;font-size:clamp(30px,8vw,44px)}
+.faixa-cta h2 em{color:#F2B08F}
+.faixa-cta p{color:#CFE0D2;margin-bottom:22px}
+
+/* ============ O QUE VOCÊ RECEBE ============ */
+.receber .caixa{background:#fff;border-radius:28px;padding:24px 20px 22px;box-shadow:var(--sombra);max-width:660px;margin:24px auto 0}
+.receber .checks b{color:var(--musgo)}
+.duas-pg{display:grid;gap:14px;margin-top:22px}
+.ver-pg{display:block;background:var(--areia);border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--linha)}
+.ver-pg .leg{display:block;padding:10px 12px 11px;font-weight:700;font-size:13.5px;color:var(--musgo);line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--linha)}
+.chips span{background:var(--areia);border:1px solid var(--linha);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:#3A4540}
+
+/* ============ BÔNUS (capas em CSS com a foto real dos projetos) ============ */
+.bonus-lista{display:grid;gap:20px;margin-top:26px}
+.bonus{background:#fff;border:2px dashed #C9D8C9;border-radius:26px;padding:34px 20px 22px;text-align:center;position:relative}
+.bonus .num{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--musgo);color:#fff;font-weight:800;font-size:13px;letter-spacing:.8px;
+  text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.capa{width:168px;aspect-ratio:3/4.1;margin:0 auto 16px;border-radius:5px 10px 10px 5px;position:relative;overflow:hidden;color:#fff;text-align:left;
+  display:flex;flex-direction:column;box-shadow:9px 12px 24px rgba(0,0,0,.26), inset 7px 0 0 rgba(0,0,0,.2)}
+.capa .cf{height:46%;background-size:cover;background-position:center 22%;position:relative}
+.capa .cf::after{content:"";position:absolute;inset:0;box-shadow:inset 7px 0 0 rgba(0,0,0,.2)}
+.capa .ct{flex:1;padding:10px 11px 11px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.capa .ct small{font-size:8.5px;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.capa .ct b{font-family:var(--titulo);font-size:21px;font-weight:800;line-height:.95;text-transform:uppercase}
+.capa .ct i{font-style:normal;font-size:9px;opacity:.8;line-height:1.2}
+.capa.c1{background:var(--musgo)}
+.capa.c2{background:var(--terra)}
+.capa.c3{background:#4A5B4E}
+.bonus h3{font-size:24px}
+.bonus p{font-size:14.5px;color:var(--cinza);margin-top:6px}
+.bonus .val{display:inline-block;margin-top:14px;border:2px solid var(--musgo-cl);border-radius:999px;padding:7px 18px;font-weight:700;font-size:14.5px;color:var(--musgo)}
+.bonus .val s{color:var(--terra);font-weight:600;margin-right:6px}
+.bonus .so{display:block;font-size:12.5px;color:#8A918A;margin-top:8px}
+.total-bonus{text-align:center;font-weight:700;font-size:17px;margin-top:24px;color:var(--musgo)}
+.total-bonus em{font-style:normal;color:var(--terra)}
+
+/* ============ PLANOS ============ */
+.planos-grid{display:grid;gap:22px;margin-top:26px;align-items:start}
+.plano{background:#fff;border-radius:26px;padding:26px 20px 24px;box-shadow:var(--sombra);text-align:center;position:relative}
+.plano .nome{font-family:var(--titulo);font-weight:800;font-size:34px;line-height:1;letter-spacing:.6px;text-transform:uppercase;color:var(--musgo)}
+.plano .mock{position:relative;height:150px;margin:16px auto 64px;max-width:290px}
+.plano .mock img{position:absolute;width:62%;border-radius:5px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.plano .mock .m1{left:0;top:18px;transform:rotate(-6deg)}
+.plano .mock .m2{right:0;top:18px;transform:rotate(6deg)}
+.plano .mock .m3{left:19%;top:0;z-index:2}
+.plano .mock .capinhas{position:absolute;bottom:-52px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;z-index:3}
+.plano .mock .capinhas .capa{width:68px;margin:0 -3px;box-shadow:4px 6px 12px rgba(0,0,0,.25)}
+.plano .mock .capinhas .capa .ct{padding:4px 4px 5px 7px}
+.plano .mock .capinhas .capa .ct b{font-size:8px;line-height:1.02;overflow-wrap:anywhere}
+.plano .mock .capinhas .capa .ct small,.plano .mock .capinhas .capa .ct i{display:none}
+.plano .voce{font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--cinza);margin:18px 0 12px}
+.plano .checks{max-width:340px;margin:0 auto}
+.plano .checks li{font-size:15px}
+.plano .de{margin-top:20px;font-size:14.5px;color:var(--cinza)}
+.plano .de s{color:var(--terra)}
+.plano .valor{font-family:var(--titulo);font-weight:800;font-size:66px;line-height:1;color:var(--musgo)}
+.plano .valor small{font-size:30px}
+.plano .unico{font-size:13.5px;color:var(--cinza);margin-bottom:18px}
+.plano.top{border:3px solid var(--terra);padding-top:34px}
+.plano.top .valor{color:var(--terra)}
+.plano .fita{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--terra);color:#fff;font-weight:800;font-size:13px;letter-spacing:.8px;
+  text-transform:uppercase;padding:7px 18px;border-radius:999px;white-space:nowrap}
+.plano .inclusos{display:inline-block;margin-top:10px;background:var(--musgo-cl);color:var(--musgo);font-weight:700;font-size:12px;letter-spacing:.8px;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.plano .econ{display:inline-block;background:var(--terra-cl);color:var(--terra-esc);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin:4px 0 18px}
+.selinhos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.selinhos span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linha);background:var(--areia);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#3A4540}
+.selinhos svg{width:15px;height:15px}
+
+/* ============ GARANTIA ============ */
+.gar{display:flex;gap:20px;align-items:center;flex-direction:column;text-align:center;max-width:680px;margin:0 auto;background:#fff;border-radius:28px;padding:30px 22px;box-shadow:var(--sombra)}
+.gar .selo-g{width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-items:center;text-align:center;color:#fff;
+  background:var(--musgo);box-shadow:0 0 0 6px #fff, 0 0 0 9px var(--terra), 0 10px 24px rgba(0,0,0,.2);font-weight:800;text-transform:uppercase;line-height:1}
+.gar .selo-g b{font-family:var(--titulo);font-size:60px;display:block;color:#F2B08F}
+.gar .selo-g span{font-size:12px;letter-spacing:.6px}
+.gar h2{font-size:clamp(30px,8vw,40px)}
+.gar p{color:#4A544D}
+
+/* ============ FAQ ============ */
+.faq details{background:#fff;border-radius:16px;margin-top:10px;overflow:hidden;box-shadow:0 3px 12px rgba(34,55,43,.06)}
+.faq summary{list-style:none;cursor:pointer;padding:17px 50px 17px 18px;font-weight:600;font-size:15.5px;color:var(--musgo-esc);position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--areia);
+  display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--terra);line-height:26px;text-align:center}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 18px;font-size:15px;color:#4A544D}
+
+/* ============ FINAL ============ */
+.final{background:var(--musgo-esc);color:#fff;text-align:center;padding:60px 0 66px}
+.final h2{color:#fff}
+.final h2 em{color:#F2B08F}
+.final .sub{color:#C5D3C8;max-width:520px;margin:0 auto}
+.final .preco{margin:20px 0 22px}
+.final .preco .de{font-size:15px;color:#A9B8AD}
+.final .preco .de s{color:#F2B08F}
+.final .preco .valor{font-family:var(--titulo);font-weight:800;font-size:76px;line-height:1;color:#fff}
+.final .preco .valor small{font-size:34px}
+.final .preco .unico{font-size:14px;color:#A9B8AD}
+
+footer{background:#18261E;color:#8E9C92;font-size:12.5px;text-align:center;padding:26px 16px 30px;line-height:1.7}
+footer b{color:#DCE5DE}
+footer a{color:#B8C6BC}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(14,20,16,.95);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .lb-topo{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;font-size:13.5px;gap:10px}
+.lb .lb-fechar{background:#fff;color:var(--musgo);border:0;border-radius:999px;font:700 14px var(--fonte);padding:8px 14px;cursor:pointer;flex:none}
+.lb .lb-area{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:flex-start}
+.lb .lb-area img{width:max(100vw, 1100px);max-width:none;height:auto;margin:auto}
+@media (min-width:1200px){.lb .lb-area img{width:min(96vw,1536px)}}
+
+/* ============ DESKTOP ============ */
+@media (min-width:760px){
+  section{padding:80px 0}
+  .dores{grid-template-columns:1fr 1fr}
+  .ads{grid-template-columns:repeat(3,1fr);gap:20px}
+  .benef{grid-template-columns:1fr 1fr}
+  .bonus-lista{grid-template-columns:repeat(3,1fr)}
+  .planos-grid{grid-template-columns:1fr 1fr;max-width:900px;margin-left:auto;margin-right:auto}
+  .gar{flex-direction:row;text-align:left;padding:34px}
+}
+@media (min-width:1000px){
+  .hero{padding:50px 0 70px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;align-items:center;grid-template-areas:"txt img" "acao img"}
+  .hero .txt{grid-area:txt;text-align:left;align-self:end}
+  .hero .txt .sub{margin-left:0}
+  .hero .visual{grid-area:img}
+  .hero .acao{grid-area:acao;align-self:start}
+  .hero .acao .btn{margin-left:0}
+  .hero .acao .checks{margin-left:0}
+  .hero .na-hora{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-setas" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-mao" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></symbol>
+  <symbol id="i-folha" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="i-murcha" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c-1-3-4-4-7-3 1 3 4 4 7 3zM12 13c2-1 3-4 2-7-3 1-3 4-2 7"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-regua" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+  <symbol id="i-teto" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M6 9v11h12V9"/><path d="M9 20v-5h6v5"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-dinheiro" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10v4M18 10v4"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+  <symbol id="i-pata" viewBox="0 0 24 24"><circle cx="7" cy="10" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3-5 5.5 0 1.5 1.5 2.5 3 2 1-.3 1.5-.5 2-.5s1 .2 2 .5c1.5.5 3-.5 3-2C17 15 15 12 12 12z"/></symbol>
+  <symbol id="i-capacete" viewBox="0 0 24 24"><path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5h4v3"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+</svg>
+
+<!-- faixa-topo: urgência provisória (o Heitor pode trocar) -->
+<div class="faixa-topo">⏱ Oferta especial somente hoje <b data-hoje>02/12/2026</b></div>
+
+<main>
+<!-- ============ 1. TOPO ============ -->
+<section class="hero porcelanato">
+  <div class="wrap centro">
+    <div class="txt">
+      <span class="tag clara">Faça sozinha ou leve ao pedreiro</span>
+      <h1><span class="n50">50</span> Projetos de Jardim de Inverno <em>Prontos pra Montar</em></h1>
+      <p class="sub">Cada projeto em 2 páginas: <b>a medida, a planta baixa, o nome de cada planta, o que vai no teto, pra onde vai a água, a lista de compra e quanto custa.</b> É só mostrar pro pedreiro ou pro jardineiro.</p>
+    </div>
+    <div class="visual">
+      <div class="palco">
+        <div class="arco" aria-hidden="true"></div>
+        <div class="folhas" aria-label="As 2 páginas do projeto 012, cantinho de leitura na sala">
+          <div class="folha f2" data-zoom="img/paginas/P12-2.webp" data-legenda="Projeto 012 · página 2, a ficha de execução"><img src="img/paginas/P12-2.webp" width="1280" height="853" alt="Página 2 do projeto 012: o teto, as camadas, a ficha de cada planta e a água" fetchpriority="high"></div>
+          <div class="folha f1" data-zoom="img/paginas/P12-1.webp" data-legenda="Projeto 012 · página 1, o projeto"><img src="img/paginas/P12-1.webp" width="1280" height="853" alt="Página 1 do projeto 012: foto pronta, planta baixa, plantas, o que comprar e quanto custa" fetchpriority="high"></div>
+          <div class="selo"><div><b>50</b>projetos</div></div>
+        </div>
+      </div>
+      <p class="toque-zoom"><svg class="ico"><use href="#i-lupa"/></svg>Toque na página para ampliar</p>
+    </div>
+    <div class="acao">
+      <a href="#planos" class="btn ir-ancora pulsa">Quero os 50 projetos <svg class="ico"><use href="#i-seta"/></svg></a>
+      <ul class="checks">
+        <li>Pra sala, quarto, banheiro, corredor, varanda e quintal</li>
+        <li>Do cantinho de 1 x 1 m ao corredor de 60 cm</li>
+        <li>Só plantas que vivem com a luz que o seu cantinho tem</li>
+        <li>PDF no celular ou impresso, na hora</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PRÉVIA DO MATERIAL ============ -->
+<section class="previa areia-2">
+  <div class="wrap centro">
+    <span class="tag">Prévia do material</span>
+    <h2>Veja parte do que <em>você vai receber</em></h2>
+    <div class="rot-car"><span>1</span>Primeira página · O projeto</div>
+  </div>
+  <div class="marq" data-dir="1" data-pag="1" aria-label="Primeiras páginas de 12 projetos"><div class="trilho"></div></div>
+  <div class="wrap centro">
+    <div class="rot-car"><span>2</span>Segunda página · Ficha de execução</div>
+  </div>
+  <div class="marq" data-dir="-1" data-pag="2" aria-label="Segundas páginas de 12 projetos"><div class="trilho"></div></div>
+</section>
+
+<!-- ============ 3. DORES ============ -->
+<section class="porcelanato">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag terra">O que trava</span>
+      <h2>Todo mundo quer o jardim de inverno. <em>Quase todo mundo trava aqui.</em></h2>
+    </div>
+    <div class="dores">
+      <div class="dor"><span class="n">01</span><div class="ic"><svg class="ico"><use href="#i-murcha"/></svg></div><div><h3>A planta que morre</h3><p>Ali não bate sol.</p></div></div>
+      <div class="dor"><span class="n">02</span><div class="ic"><svg class="ico"><use href="#i-teto"/></svg></div><div><h3>O teto que vira estufa</h3><p>Ou fica aberto e chove dentro.</p></div></div>
+      <div class="dor"><span class="n">03</span><div class="ic"><svg class="ico"><use href="#i-gota"/></svg></div><div><h3>Pra onde vai a água?</h3><p>Mofo, ralo e mosquito.</p></div></div>
+      <div class="dor"><span class="n">04</span><div class="ic"><svg class="ico"><use href="#i-regua"/></svg></div><div><h3>O vídeo que não dá a medida</h3><p>Bonito, mas sem número.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. ANTES E DEPOIS (desenho x foto da planta baixa, da própria página de cada projeto) ============ -->
+<section class="areia">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag">Do papel pro cantinho</span>
+      <h2>O desenho que você leva, <em>o jardim que fica pronto</em></h2>
+    </div>
+    <div class="ads">
+      <div class="ad-box">
+        <h3><i>1</i>Cantinho de leitura na sala</h3>
+        <div class="ad" tabindex="0" role="slider" aria-label="Desenho e foto pronta do cantinho de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/antes-depois/sala-leitura-depois.webp" width="600" height="720" alt="Jardim de inverno com poltrona visto de cima, pronto" loading="lazy">
+          <img class="antes" src="img/antes-depois/sala-leitura-antes.webp" width="600" height="720" alt="Planta baixa desenhada do cantinho de leitura" loading="lazy">
+          <span class="rot r-antes">Projeto</span><span class="rot r-depois">Pronto</span>
+          <div class="linha"><span class="bola"><svg class="ico"><use href="#i-setas"/></svg></span></div>
+        </div>
+      </div>
+      <div class="ad-box">
+        <h3><i>2</i>O barato, no canto da sala</h3>
+        <div class="ad" tabindex="0" role="slider" aria-label="Desenho e foto pronta do jardim barato" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/antes-depois/canto-barato-depois.webp" width="600" height="720" alt="Jardim de pedrinhas brancas com 3 vasos visto de cima, pronto" loading="lazy">
+          <img class="antes" src="img/antes-depois/canto-barato-antes.webp" width="600" height="720" alt="Planta baixa desenhada do jardim barato" loading="lazy">
+          <span class="rot r-antes">Projeto</span><span class="rot r-depois">Pronto</span>
+          <div class="linha"><span class="bola"><svg class="ico"><use href="#i-setas"/></svg></span></div>
+        </div>
+      </div>
+      <div class="ad-box">
+        <h3><i>3</i>No quarto, com porta de vidro</h3>
+        <div class="ad" tabindex="0" role="slider" aria-label="Desenho e foto pronta do jardim do quarto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/antes-depois/quarto-depois.webp" width="600" height="720" alt="Jardim de inverno do quarto visto de cima, pronto" loading="lazy">
+          <img class="antes" src="img/antes-depois/quarto-antes.webp" width="600" height="720" alt="Planta baixa desenhada do jardim do quarto" loading="lazy">
+          <span class="rot r-antes">Projeto</span><span class="rot r-depois">Pronto</span>
+          <div class="linha"><span class="bola"><svg class="ico"><use href="#i-setas"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="dica"><svg class="ico"><use href="#i-mao"/></svg>Arraste a barra para os lados</p>
+    <p class="ilustr">Desenho e foto da planta baixa da própria página de cada projeto.</p>
+  </div>
+</section>
+
+<!-- ============ 5. BENEFÍCIOS ============ -->
+<section class="porcelanato">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag">O que muda pra você</span>
+      <h2>Com o projeto na mão, <em>você acerta de primeira</em></h2>
+    </div>
+    <div class="benef">
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-regua"/></svg></div><div><b>Escolhe o que cabe no seu espaço</b><span>De 1 x 1 m a 3 x 4 m, e corredor de 60 cm, com a largura e o comprimento escritos.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-folha"/></svg></div><div><b>Planta que não morre</b><span>Cada planta vem com a luz que aguenta e de quanto em quanto tempo regar.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-teto"/></svg></div><div><b>Sabe o que pôr no teto</b><span>Vidro, policarbonato, grade ou aberto, com o preço. Vidro fechado sem abertura, nunca.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-gota"/></svg></div><div><b>Sem água empoçada e sem mofo</b><span>As camadas do chão, o ralo e o caimento já estão definidos.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-dinheiro"/></svg></div><div><b>Sabe quanto vai gastar antes de começar</b><span>Fazendo você mesma ou com profissional, com a lista de compra.</span></div></div>
+      <div class="bf"><div class="ic"><svg class="ico"><use href="#i-capacete"/></svg></div><div><b>Ninguém inventa e ninguém cobra a mais</b><span>Mostre as 2 páginas pro pedreiro: está tudo decidido.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-cta">
+  <div class="wrap estreito">
+    <h2>Você ia montar o jardim de inverno <em>sem saber o que vai no teto?</em></h2>
+    <p>Aproveite a oferta por tempo limitado</p>
+    <a href="#planos" class="btn contorno ir-ancora">Quero os 50 projetos <svg class="ico"><use href="#i-seta"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ 6. O QUE VOCÊ VAI RECEBER ============ -->
+<section class="receber areia-2" id="receber">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag terra">O que você recebe</span>
+      <h2>Tudo o que vem <em>no material</em></h2>
+    </div>
+    <div class="caixa">
+      <ul class="checks">
+        <li><span><b>50 projetos de jardim de inverno</b> pra sala, quarto, banheiro, corredor, embaixo da escada, varanda, cozinha e quintal</span></li>
+        <li><span><b>Página 1, o projeto:</b> foto pronta, medida, planta baixa, as plantas, o que comprar e quanto custa</span></li>
+        <li><span><b>Página 2, a ficha de execução:</b> as 4 medidas, as camadas do chão, a ficha de cada planta, o teto e a água</span></li>
+        <li><span><b>Projetos de sombra, meia-sombra e sol</b>, do de 1 x 1 m ao corredor de 60 cm</span></li>
+        <li><span><b>PDF</b> pra abrir no celular, mostrar pro pedreiro ou imprimir</span></li>
+      </ul>
+      <div class="duas-pg">
+        <div class="ver-pg">
+          <img src="img/carrossel/P28-1.webp" width="760" height="507" alt="Página 1 do projeto 028, atrás do sofá" loading="lazy">
+          <span class="leg">Página 1 · O projeto</span>
+        </div>
+        <div class="ver-pg">
+          <img src="img/carrossel/P28-2.webp" width="760" height="507" alt="Página 2 do projeto 028, a ficha de execução" loading="lazy">
+          <span class="leg">Página 2 · Ficha de execução</span>
+        </div>
+      </div>
+      <div class="chips"><span>PDF pra celular e computador</span><span>Pode imprimir</span><span>Envio imediato</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. BÔNUS<!-- ============ 6. BÔNUS (PROVISÓRIOS: o material ainda precisa ser feito; ver README) ============ -->
+<section class="porcelanato" id="bonus">
+  <div class="wrap">
+    <div class="centro">
+      <span class="sobretitulo">E não para por aí, você também vai receber</span>
+      <h2>3 bônus exclusivos</h2>
+      <span class="tag terra" style="margin:4px 0 0">Só no plano completo</span>
+    </div>
+    <div class="bonus-lista">
+      <div class="bonus">
+        <span class="num">Bônus 01</span>
+        <div class="capa c1"><div class="cf" style="background-image:url(img/fotos/P04.webp)"></div><div class="ct"><small>Jardim de Inverno</small><b>Checklist da Obra</b><i>pra conferir o pedreiro</i></div></div>
+        <h3>Checklist da Obra</h3>
+        <p>Uma folha pra imprimir e ir marcando antes de pôr a terra: impermeabilização, caimento, ralo, abertura do teto e altura da borda.</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
+      </div>
+      <div class="bonus">
+        <span class="num">Bônus 02</span>
+        <div class="capa c2"><div class="cf" style="background-image:url(img/fotos/P38.webp)"></div><div class="ct"><small>Jardim de Inverno</small><b>Calendário de Rega e Cuidados</b><i>mês a mês</i></div></div>
+        <h3>Calendário de Rega e Cuidados</h3>
+        <p>As plantas dos 50 projetos numa tabela só: quando regar, quando adubar, quando podar e o que muda no verão e no inverno.</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
+      </div>
+      <div class="bonus">
+        <span class="num">Bônus 03</span>
+        <div class="capa c3"><div class="cf" style="background-image:url(img/fotos/P25.webp)"></div><div class="ct"><small>Jardim de Inverno</small><b>Sem Mosquito e Sem Mofo</b><i>o guia da limpeza</i></div></div>
+        <h3>Guia Sem Mosquito e Sem Mofo</h3>
+        <p>Como não juntar mosquito da dengue, aranha, mofo e cheiro de umidade, e como limpar pedrinha, vidro e folha sem sofrer.</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span><span class="so">Incluso apenas no plano completo</span>
+      </div>
+    </div>
+    <p class="total-bonus">Total em bônus: R$ 59,70 · Hoje: <em>grátis no plano completo</em></p>
+  </div>
+</section>
+
+<!-- ============ 8. PLANOS ============ -->
+<section class="areia-2" id="planos">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag terra">⏱ Oferta termina hoje</span>
+      <h2>Escolha a opção <em>ideal pra você</em></h2>
+    </div>
+    <div class="planos-grid">
+      <div class="plano">
+        <div class="nome">Plano básico</div>
+        <div class="voce">Você recebe</div>
+        <ul class="checks">
+          <li>50 Projetos de Jardim de Inverno</li>
+          <li>Medida, plantas, teto, água e quanto custa</li>
+          <li>As 2 páginas de cada projeto em PDF</li>
+          <li class="nao">3 bônus não inclusos</li>
+        </ul>
+        <div class="de">De <s>R$ 29,90</s> por:</div>
+        <div class="valor"><small>R$</small> <span data-preco>17,90</span></div>
+        <div class="unico">pagamento único</div>
+        <a href="#planos" class="btn musgo ir-checkout" data-plano="basico">Quero somente o básico</a>
+      </div>
+
+      <div class="plano top">
+        <span class="fita">⚡ Mais vendido</span>
+        <div class="nome">Plano completo</div>
+        <span class="inclusos">Todos os bônus inclusos</span>
+        <div class="mock">
+          <img class="m1" src="img/carrossel/P28-1.webp" width="760" height="507" alt="" loading="lazy">
+          <img class="m2" src="img/carrossel/P06-1.webp" width="760" height="507" alt="" loading="lazy">
+          <img class="m3" src="img/carrossel/P12-1.webp" width="760" height="507" alt="Páginas do material e os 3 bônus" loading="lazy">
+          <div class="capinhas" aria-hidden="true">
+            <div class="capa c1"><div class="cf" style="background-image:url(img/fotos/P04.webp)"></div><div class="ct"><b>Checklist da Obra</b></div></div>
+            <div class="capa c2"><div class="cf" style="background-image:url(img/fotos/P38.webp)"></div><div class="ct"><b>Calendário de Rega</b></div></div>
+            <div class="capa c3"><div class="cf" style="background-image:url(img/fotos/P25.webp)"></div><div class="ct"><b>Sem Mosquito e Sem Mofo</b></div></div>
+          </div>
+        </div>
+        <div class="voce">Você recebe</div>
+        <ul class="checks">
+          <li><b>50 Projetos de Jardim de Inverno</b></li>
+          <li>Medida, plantas, teto, água e quanto custa</li>
+          <li class="bn"><span><b>Bônus 01</b> Checklist da Obra</span></li>
+          <li class="bn"><span><b>Bônus 02</b> Calendário de Rega e Cuidados</span></li>
+          <li class="bn"><span><b>Bônus 03</b> Guia Sem Mosquito e Sem Mofo</span></li>
+        </ul>
+        <div class="de">Valor total <s>R$ 89,60</s> · hoje</div>
+        <div class="valor"><small>R$</small> <span data-preco-completo>27,90</span></div>
+        <div class="unico">pagamento único</div>
+        <span class="econ">Você economiza R$ 61,70</span>
+        <a href="#planos" class="btn ir-checkout pulsa" data-plano="completo">Quero o plano completo</a>
+        <div class="selinhos">
+          <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+          <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
+          <span><svg class="ico"><use href="#i-raio"/></svg>Acesso imediato</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. GARANTIA ============ -->
+<section class="porcelanato">
+  <div class="wrap">
+    <div class="gar">
+      <div class="selo-g"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h2>Abriu e não gostou? <em>Devolvemos tudo.</em></h2>
+        <p>Você tem 7 dias pra olhar os 50 projetos com calma. Se não servir pro seu cantinho, é só pedir o reembolso dentro do prazo e o valor volta inteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FAQ (perguntas reais dos comentários, ESTUDO.md seção 12) ============ -->
+<section class="faq areia">
+  <div class="wrap estreito">
+    <div class="centro"><span class="tag">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento, o acesso chega no seu e-mail. É um PDF: abre no celular, no computador ou dá pra imprimir.</p></details>
+    <details><summary>Qual a diferença entre os planos?</summary><p>Os dois têm os 50 projetos completos, com as 2 páginas de cada um. O plano completo leva também os 3 bônus: o checklist da obra, o calendário de rega e o guia sem mosquito e sem mofo.</p></details>
+    <details><summary>Meu espaço é pequeno. Serve?</summary><p>Serve. Tem projeto de 1 x 1 m, de corredor interno de 60 cm, atrás do sofá (0,60 x 2,50 m), ao lado da TV e no lavabo sem janela (0,80 x 1,20 m).</p></details>
+    <details><summary>Que planta aguenta onde não bate sol?</summary><p>Cada projeto diz se o lugar é de sombra, meia-sombra ou sol e traz só plantas que aguentam ali, como zamioculca, espada-de-são-jorge, jiboia, lírio-da-paz e ráfis, com a rega de cada uma. E diz o que não pôr, como cacto no banheiro.</p></details>
+    <details><summary>É melhor aberto ou coberto? Vidro esquenta?</summary><p>A ficha compara as opções com o preço: vidro laminado com basculante, policarbonato, telha de vidro, grade com tela ou aberto. Vidro fechado sem abertura vira estufa, e a página avisa.</p></details>
+    <details><summary>Pra onde vai a água? Precisa de ralo?</summary><p>Depende do teto. O que fica dentro de casa só recebe a água da rega e não precisa de ralo. Os que pegam chuva trazem o ralo com tela, a brita e o caimento certo.</p></details>
+    <details><summary>Não vai dar mosquito da dengue?</summary><p>Cada ficha tem o bloco "água, mofo e mosquito": sem pratinho com água, sem bromélia, ralo com tela e abertura no teto pra ventilar.</p></details>
+    <details><summary>Posso usar planta artificial?</summary><p>Pode. As fichas mostram como fazer com planta artificial: a mesma borda e as mesmas pedras, sem a terra.</p></details>
+    <details><summary>Dá pra fazer em apartamento?</summary><p>Dá. Tem projeto pra varanda, sacada fechada com vidro e varanda gourmet, e as fichas mostram como fazer em floreiras e vasos, sem mexer no piso.</p></details>
+    <details><summary>Tenho gato ou cachorro. E aí?</summary><p>Tem um projeto feito pra quem tem gato ou cachorro, com plantas que não fazem mal a eles.</p></details>
+    <details><summary>Preciso de pedreiro?</summary><p>Nem sempre. Vários você faz sozinha num fim de semana, como o de R$ 300 a R$ 600. Os que têm teto de vidro pedem pedreiro e vidraceiro. Vidro no teto pode contar como área construída: confira na prefeitura.</p></details>
+    <details><summary>Os preços valem pra minha cidade?</summary><p>São estimativas e variam com a região. Servem pra você ter uma base antes de pedir orçamento e saber se o valor faz sentido.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu o reembolso dentro do prazo, o valor volta inteiro.</p></details>
+  </div>
+</section>
+
+<!-- ============ 11. PREÇO NO FINAL ============ -->
+<section class="final">
+  <div class="wrap estreito">
+    <h2>Seu jardim de inverno começa com <em>o projeto certo</em></h2>
+    <p class="sub">50 projetos prontos, com a medida, as plantas, o teto, a água e quanto custa.</p>
+    <div class="preco">
+      <div class="de">De <s>R$ 29,90</s> por apenas</div>
+      <div class="valor"><small>R$</small> <span data-preco>17,90</span></div>
+      <div class="unico">pagamento único · acesso na hora</div>
+    </div>
+    <a href="#planos" class="btn ir-ancora pulsa">Quero os 50 projetos <svg class="ico"><use href="#i-seta"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><b>50 Projetos de Jardim de Inverno</b></div>
+  <div>Produto digital (PDF), entregue por e-mail.</div>
+  <div>Os valores são estimativas e variam conforme a região. Confira as regras da sua prefeitura antes de construir.</div>
+  <div>Uso pessoal. A revenda ou o compartilhamento dos arquivos não é autorizado.</div>
+  <div><a href="privacidade.html">Política de privacidade</a> · © 2026. Todos os direitos reservados.</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Página ampliada">
+  <div class="lb-topo"><span id="lb-leg"></span><button class="lb-fechar" id="lb-fechar" type="button">Fechar ✕</button></div>
+  <div class="lb-area" id="lb-area"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+  // ============ CARROSSÉIS DA PRÉVIA: andam sozinhos e dá pra arrastar ============
+  var PROJ_CARROSSEL = ['12', '28', '42', '31', '06', '04', '19', '16', '33', '22', '09', '48'];
+  (function () {
+    var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.marq').forEach(function (m) {
+      var tr = m.querySelector('.trilho'), dir = +m.dataset.dir, pag = m.dataset.pag;
+      var html = PROJ_CARROSSEL.map(function (n) {
+        return '<div class="card-pg"><img src="img/carrossel/P' + n + '-' + pag + '.webp" width="760" height="507" alt="Página ' + pag + ' do projeto ' + n + '" loading="lazy" draggable="false"></div>';
+      }).join('');
+      tr.innerHTML = html + html; // duas voltas: dá a ilusão de infinito
+      var x = 0, w = 0, arr = false, sx = 0, x0 = 0, ultimo = 0, visivel = true;
+      var vel = reduz ? 0 : 0.035; // px por ms
+      function medir() { w = tr.scrollWidth / 2; if (dir > 0 && x === 0) x = -w; }
+      function prende() { if (!w) return; while (x <= -w) x += w; while (x > 0) x -= w; }
+      function desenha() { tr.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+      function passo(t) {
+        if (ultimo && !arr && visivel) { x += dir * vel * Math.min(t - ultimo, 50); prende(); desenha(); }
+        ultimo = t; requestAnimationFrame(passo);
+      }
+      tr.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', medir); });
+      window.addEventListener('resize', medir);
+      medir(); desenha(); requestAnimationFrame(passo);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(m);
+      m.addEventListener('pointerdown', function (e) { arr = true; sx = e.clientX; x0 = x; m.classList.add('arrastando'); try { m.setPointerCapture(e.pointerId); } catch (_) {} });
+      m.addEventListener('pointermove', function (e) { if (!arr) return; x = x0 + (e.clientX - sx); prende(); desenha(); });
+      var solta = function () { arr = false; m.classList.remove('arrastando'); };
+      m.addEventListener('pointerup', solta); m.addEventListener('pointercancel', solta);
+    });
+  })();
+
+  // ============ ANTES E DEPOIS (arrasta a barra) ============
+  (function () {
+    document.querySelectorAll('.ad').forEach(function (ad) {
+      var p = 50, arr = false;
+      function poe(v) { p = Math.max(0, Math.min(100, v)); ad.style.setProperty('--p', p + '%'); ad.setAttribute('aria-valuenow', Math.round(p)); }
+      function pelo(e) { var r = ad.getBoundingClientRect(); poe((e.clientX - r.left) / r.width * 100); }
+      ad.addEventListener('pointerdown', function (e) { arr = true; pelo(e); try { ad.setPointerCapture(e.pointerId); } catch (_) {} });
+      ad.addEventListener('pointermove', function (e) { if (arr) pelo(e); });
+      ad.addEventListener('pointerup', function () { arr = false; });
+      ad.addEventListener('pointercancel', function () { arr = false; });
+      ad.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { poe(p - 5); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { poe(p + 5); e.preventDefault(); }
+      });
+      // dica: na primeira vez que aparece, a barra balança sozinha
+      if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        var io = new IntersectionObserver(function (e) {
+          if (!e[0].isIntersecting) return; io.disconnect();
+          var t0 = performance.now();
+          (function anima(t) {
+            var k = (t - t0) / 1600; if (arr || k > 1) { if (!arr) poe(50); return; }
+            poe(50 + Math.sin(k * Math.PI * 2) * 22); requestAnimationFrame(anima);
+          })(t0);
+        }, { threshold: .6 });
+        io.observe(ad);
+      }
+    });
+  })();
+
+  // ============ LIGHTBOX (ver a página inteira e dar zoom arrastando) ============
+  (function () {
+    var lb = document.getElementById('lb'), img = document.getElementById('lb-img'), leg = document.getElementById('lb-leg');
+    function fechar() { lb.classList.remove('on'); document.body.style.overflow = ''; img.removeAttribute('src'); }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-zoom]'); if (!b) return;
+      e.preventDefault();
+      img.src = b.getAttribute('data-zoom'); img.alt = b.getAttribute('data-legenda') || '';
+      leg.textContent = (b.getAttribute('data-legenda') || '') + ' · arraste para ver tudo';
+      lb.classList.add('on'); document.body.style.overflow = 'hidden';
+      document.getElementById('lb-area').scrollTo(0, 0);
+    });
+    document.getElementById('lb-fechar').addEventListener('click', fechar);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+  })();
+</script>
+</body>
+</html>
