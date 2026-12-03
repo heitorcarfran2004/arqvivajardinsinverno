@@ -28,19 +28,12 @@
   window.CHECKOUT_COMPLETO = 'https://pay.wiapy.com/k5BwxvpqM';
   window.PIXEL_META_ID = '1129035226669437';
   window.UTMIFY_ID = 'TROCAR-UTMIFY-ID';
-  window.CASHFLOW_SRC = 'TROCAR-CASHFLOW';
+  window.CASHFLOW_SRC = 'instalado direto no head (tag abaixo)';
   window.LINK_SAIDA = '';
 </script>
 
-<!-- Rastreio CashFlow: só liga com a URL real -->
-<script>
-  if (window.CASHFLOW_SRC.indexOf('TROCAR') === -1) {
-    var cf = document.createElement('script'); cf.async = true; cf.src = window.CASHFLOW_SRC;
-    var off = (window.CASHFLOW_SRC.match(/[?&]o=([^&]+)/) || [])[1]; if (off) cf.setAttribute('data-offer', off);
-    ['data-nowprocket', 'data-no-minify', 'data-no-optimize'].forEach(function (a) { cf.setAttribute(a, a === 'data-nowprocket' ? '' : '1'); });
-    cf.setAttribute('data-cfasync', 'false'); document.head.appendChild(cf);
-  }
-</script>
+<!-- Rastreio CashFlow (Jardim de Inverno) -->
+<script src="https://cashflow.mentoriaprocesso.com/t/p.js?w=8bf6383c-9940-4837-a9d9-6e3cc6dcce06&o=b453ae4d-ef47-4309-affc-467c1a8699a6" data-offer="b453ae4d-ef47-4309-affc-467c1a8699a6" data-nowprocket data-no-minify="1" data-no-optimize="1" data-cfasync="false" async></script>
 <!-- Pixel da Meta -->
 <script>
   if (window.PIXEL_META_ID.indexOf('TROCAR') === -1) {
