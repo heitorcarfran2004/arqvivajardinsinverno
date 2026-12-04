@@ -391,6 +391,12 @@ footer a{color:#B8C6BC}
   .hero .acao .checks{margin-left:0}
   .hero .na-hora{justify-content:flex-start}
 }
+.depo{background:#fff}
+.depo-lista{display:flex;gap:14px;overflow-x:auto;padding:6px 20px 14px;margin:24px -20px 0;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.depo-lista::-webkit-scrollbar{display:none}
+.depo-lista img{flex:0 0 72%;max-width:300px;height:auto;border-radius:18px;box-shadow:0 8px 24px rgba(31,41,55,.14);border:1px solid #E5E7EB;-webkit-user-drag:none;user-select:none}
+.depo .dica{margin-top:6px}
+@media(min-width:900px){.depo-lista{margin:28px 0 0;gap:22px}.depo-lista img{flex-basis:300px}}
 </style>
 </head>
 <body>
@@ -617,6 +623,25 @@ footer a{color:#B8C6BC}
   </div>
 </section>
 
+<!-- ============ 7b. DEPOIMENTOS (prints do WhatsApp, 03/12; mesma seção do Pergolados) ============ -->
+<section class="depo" id="depoimentos">
+  <div class="wrap">
+    <div class="centro">
+      <span class="sobretitulo">Quem já montou o seu</span>
+      <h2>Veja o que nossos <em>clientes estão dizendo</em></h2>
+    </div>
+    <div class="depo-lista">
+      <img src="img/depoimentos/depo-1.webp" width="600" height="1066" alt="Depoimento de cliente no WhatsApp 1" loading="lazy">
+      <img src="img/depoimentos/depo-2.webp" width="600" height="1066" alt="Depoimento de cliente no WhatsApp 2" loading="lazy">
+      <img src="img/depoimentos/depo-3.webp" width="600" height="1066" alt="Depoimento de cliente no WhatsApp 3" loading="lazy">
+      <img src="img/depoimentos/depo-4.webp" width="600" height="1066" alt="Depoimento de cliente no WhatsApp 4" loading="lazy">
+      <img src="img/depoimentos/depo-5.webp" width="600" height="1066" alt="Depoimento de cliente no WhatsApp 5" loading="lazy">
+      <img src="img/depoimentos/depo-6.webp" width="600" height="1066" alt="Depoimento de cliente no WhatsApp 6" loading="lazy">
+    </div>
+    <p class="dica">Arraste para o lado para ver mais 👉</p>
+  </div>
+</section>
+
 <!-- ============ 8. PLANOS ============ -->
 <section class="areia-2" id="planos">
   <div class="wrap">
@@ -809,6 +834,33 @@ footer a{color:#B8C6BC}
     document.getElementById('lb-fechar').addEventListener('click', fechar);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
   })();
+</script>
+<script>
+/* Depoimentos: desliza sozinho para a esquerda em loop; o dedo (ou o mouse) pausa e arrasta; volta 2,5 s depois de soltar */
+(function () {
+  var l = document.querySelector('.depo-lista'); if (!l) return;
+  var orig = Array.prototype.slice.call(l.children);
+  orig.forEach(function (i) { var c = i.cloneNode(true); c.alt = ''; c.setAttribute('aria-hidden', 'true'); l.appendChild(c); });
+  var x = 0, parado = 0, vel = 0.45, visivel = true, arrastando = false, x0 = 0, s0 = 0;
+  function meio() { return l.children[orig.length].offsetLeft - orig[0].offsetLeft; }
+  function pausa(ms) { parado = Date.now() + (ms || 2500); }
+  ['touchstart', 'wheel'].forEach(function (ev) { l.addEventListener(ev, function () { pausa(); }, { passive: true }); });
+  l.addEventListener('touchend', function () { pausa(); x = l.scrollLeft; }, { passive: true });
+  l.addEventListener('scroll', function () { if (Date.now() < parado) x = l.scrollLeft; }, { passive: true });
+  l.addEventListener('mousedown', function (e) { arrastando = true; x0 = e.clientX; s0 = l.scrollLeft; pausa(); e.preventDefault(); });
+  window.addEventListener('mousemove', function (e) { if (!arrastando) return; l.scrollLeft = s0 - (e.clientX - x0); x = l.scrollLeft; pausa(); });
+  window.addEventListener('mouseup', function () { if (arrastando) { arrastando = false; pausa(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(l);
+  function passo() {
+    if (visivel && Date.now() >= parado) {
+      x += vel; var m = meio();
+      if (x >= m) x -= m;
+      l.scrollLeft = x;
+    } else if (l.scrollLeft >= meio()) { l.scrollLeft -= meio(); x = l.scrollLeft; }
+    requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+})();
 </script>
 </body>
 </html>
